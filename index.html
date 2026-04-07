@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPENPOINT 登入復刻 (貼近原站)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-gradient-circle"></div>
+
+    <main class="main-wrapper">
+        
+        <article class="login-card">
+            <header>
+                <h2>登入</h2>
+            </header>
+
+            <form id="loginForm">
+                <div class="input-group phone-group">
+                    <label>手機號碼 <span class="required">*</span></label>
+            <div class="input-wrapper">
+                <select id="countryCode" class="country-select">
+                        <option value="886">🇹🇼 886 台灣</option>
+                        <option value="86">🇨🇳 86 中國</option>
+                        <option value="852">🇭🇰 852 香港</option>
+                        <option value="853">🇲🇴 853 澳門</option>
+                        <option value="81">🇯🇵 81 日本</option>
+                        <option value="1">🇺🇸 1 美國</option>
+                    </select>
+                    <input type="text" id="phone" placeholder="例：0912345678" required>
+                </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>密碼 <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="密碼" required>
+                        <span id="togglePassword" class="icon-eye-toggle">&#x1F441;</span>
+                    </div>
+                    <div class="help-text-block">
+                        <p class="small-text">請輸入8~16碼，需含英文字母、數字與特殊符號（例：!@#），區分大小寫。</p>
+                        <a href="#" class="blue-link forget-pass">忘記密碼?</a>
+                    </div>
+                </div>
+
+                <div class="input-group captcha-group">
+                    <label>驗證碼 <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <input type="text" id="captcha" placeholder="驗證碼" required>
+                        <div id="captchaImg" class="captcha-box" title="點擊重新產生">42768</div>
+                    </div>
+                    <p class="small-text captcha-help">驗證碼看不清楚？ <a href="#" class="blue-link">點此更新</a></p>
+                </div>
+
+                <div class="input-group otp-group">
+                    <label>OTP驗證碼接收方式 <span class="required">*</span></label>
+                    <div class="radio-wrapper">
+                        <input type="radio" id="otpPhone" name="otpMethod" value="sms" checked>
+                        <label for="otpPhone">透過手機簡訊接收</label>
+                    </div>
+                    <div class="radio-wrapper">
+                        <input type="radio" id="otpApp" name="otpMethod" value="app">
+                        <label for="otpApp">透過OPENPOINT APP接收 (請開啟推播通知)</label>
+                    </div>
+                </div>
+
+                <p class="red-text提示">本服務將用uniopen會員帳號進行驗證，請先完成<a href="#" class="red-link">註冊</a>後再登入使用。</p>
+
+                <button type="submit" class="submit-btn black-btn">登入</button>
+            </form>
+        </article>
+
+        <aside class="info-section">
+            <header class="logo-area">
+                <img src="assets/logo.png" alt="Logo" class="brand-logo">
+                <p>生活由我OPEN!</p>
+            </header>
+            <p class="sub-text">生活資訊、優惠情報隨手可得</p>
+
+            <article class="qr-card">
+                <h3>開啟相機或 APP 掃描登入</h3>
+                <p class="small-text">OPENPOINT APP 僅支援 5.48.0 以上版本</p>
+    
+                <div class="qr-container">
+                    <img src="assets/qr-code.png" alt="QR Code" id="qrImage" class="qr-img">
+                    <div id="qrOverlay" class="qr-overlay">
+                        <button type="button" id="refreshBtn" class="refresh-circle">
+                            &#x21BB;
+                        </button>
+                    </div>
+                </div>
+    
+                <p class="count-down">QR-Code 有效倒數 <span id="timer">05:00</span></p>
+            </article>
+        </aside>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
